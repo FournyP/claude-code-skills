@@ -1,0 +1,9 @@
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Packaged skill artifacts — may contain conversation context, keep local-only
+*.skill
+dist/

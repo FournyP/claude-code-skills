@@ -1,0 +1,8 @@
+{
+  "name": "go-hexagonal",
+  "version": "0.1.0",
+  "description": "Go hexagonal patterns: koanf settings, OTEL metrics, telemetry orchestration, blockchain listeners, and test conventions.",
+  "author": {
+    "name": "FournyP"
+  }
+}

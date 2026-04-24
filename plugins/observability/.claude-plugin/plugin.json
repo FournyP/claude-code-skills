@@ -1,0 +1,8 @@
+{
+  "name": "observability",
+  "version": "0.1.0",
+  "description": "Scaffold a local Grafana + Alloy + Loki + Mimir observability stack.",
+  "author": {
+    "name": "FournyP"
+  }
+}

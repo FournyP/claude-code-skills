@@ -1,0 +1,24 @@
+{
+  "name": "claude-code-skills",
+  "owner": {
+    "name": "FournyP"
+  },
+  "description": "Personal reusable Claude Code skills, organised as themed plugins.",
+  "plugins": [
+    {
+      "name": "go-hexagonal",
+      "source": "./plugins/go-hexagonal",
+      "description": "Go hexagonal patterns: koanf settings, OTEL metrics, telemetry orchestration, blockchain listeners, and test conventions."
+    },
+    {
+      "name": "web3-frontend",
+      "source": "./plugins/web3-frontend",
+      "description": "Scaffold a React + Vite + Tailwind + ethers + Reown AppKit dApp frontend."
+    },
+    {
+      "name": "observability",
+      "source": "./plugins/observability",
+      "description": "Scaffold a local Grafana + Alloy + Loki + Mimir observability stack."
+    }
+  ]
+}

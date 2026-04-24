@@ -1,0 +1,69 @@
+services:
+  grafana-alloy:
+    image: "grafana/alloy:latest"
+    container_name: "{{project}}-alloy"
+    environment:
+      - LOKI_URL=http://grafana-loki:3100
+      - MIMIR_URL=http://grafana-mimir:9009
+    command: ["run", "--stability.level=experimental", "/etc/alloy/config.alloy"]
+    volumes:
+      - ./grafana/alloy/alloy-config.alloy:/etc/alloy/config.alloy
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8889:8889"
+    networks:
+      - backend
+
+  grafana-mimir:
+    image: "grafana/mimir:latest"
+    container_name: "{{project}}-mimir"
+    command: ["--config.file=/etc/mimir/mimir.yml", "--target=all"]
+    volumes:
+      - ./grafana/mimir/mimir-config.yaml:/etc/mimir/mimir.yml
+      - mimir-data:/mimir-data
+    ports:
+      - "9009:9009"
+    networks:
+      - backend
+
+  grafana-loki:
+    image: "grafana/loki:latest"
+    container_name: "{{project}}-loki"
+    command: ["-config.file=/etc/loki/loki.yaml"]
+    volumes:
+      - ./grafana/loki/loki-config.yaml:/etc/loki/loki.yaml
+      - loki-data:/loki
+    ports:
+      - "3100:3100"
+    networks:
+      - backend
+
+  grafana:
+    image: "grafana/grafana:12.3"
+    container_name: "{{project}}-grafana"
+    depends_on:
+      - grafana-mimir
+      - grafana-loki
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      MIMIR_URL: "http://grafana-mimir:9009"
+      LOKI_URL: "http://grafana-loki:3100"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    networks:
+      - backend
+
+networks:
+  backend:
+    name: "{{project}}-backend"
+
+volumes:
+  mimir-data:
+  loki-data:

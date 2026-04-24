@@ -1,0 +1,8 @@
+{
+  "name": "web3-frontend",
+  "version": "0.1.0",
+  "description": "Scaffold a React + Vite + Tailwind + ethers + Reown AppKit dApp frontend.",
+  "author": {
+    "name": "FournyP"
+  }
+}
