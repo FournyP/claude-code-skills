@@ -1,6 +1,6 @@
 ---
 name: unit-test-conventions
-description: Enforce consistent Go unit test conventions, including when_*_test.go naming, Given/Should nested subtests, BeforeEach suite setup, and go.uber.org/mock/gomock expectations. Use when creating or refactoring tests in tests/*_unit_tests and when generating mocks with deepsearch-mockgen.
+description: Enforce consistent Go unit test conventions, including when_*_test.go naming, Given/Should nested subtests, BeforeEach suite setup, and go.uber.org/mock/gomock expectations. Use when creating or refactoring tests in tests/*_unit_tests and when generating mocks with deepsearch-mockgen-cli.
 ---
 
 # Go Unit Test Conventions
@@ -27,7 +27,7 @@ Apply this workflow to keep unit tests structurally consistent across a Go codeb
    - shared helpers package (e.g. `tests/<shared_test_helpers>`)
    - model builders subpackage (e.g. `tests/<shared_test_helpers>/model_builders`)
 7. Regenerate mocks when interfaces change:
-   - `deepsearch-mockgen -S ./src -O ./tests -A -P`
+   - `deepsearch-mockgen-cli -S ./src -O ./tests -A -P`
    - CLI repository: https://github.com/FournyP/deepsearch-mockgen-cli
 8. Run targeted unit tests for touched packages before finishing:
    - `go test ./tests/<package>...`
